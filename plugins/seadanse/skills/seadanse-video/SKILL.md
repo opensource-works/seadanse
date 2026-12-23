@@ -28,8 +28,8 @@ If they are missing, read [references/connect.md](references/connect.md) and giv
 4. **Write the prompt.** Follow [references/prompts.md](references/prompts.md).
 5. **Price it and get a yes.** Call `estimate_cost`, and `get_account` for the balance. Show the prompt, the settings, the price and the balance in a few lines, then wait for the user to agree. If they already approved a budget that covers this video, continue without asking again.
 6. **Submit once.** Call `generate_video` with `max_credits` set to the approved price and a new `request_id` of your own, such as `cat-window-20260114-1`. Tell the user the run ID.
-7. **Collect it.** Call `get_video` with the run ID about every 15 seconds. Rendering takes minutes. If you cannot wait, give the user the run ID and say you can check it later.
-8. **Deliver.** Give the user the download link and say that it expires soon. If you can run commands, save the MP4 to the project folder. Call `get_video` again for a fresh link; a new link costs nothing.
+7. **Collect it.** Call `get_video` with the run ID about every 30 seconds. Rendering takes minutes. If you cannot wait, give the user the run ID and say you can check it later.
+8. **Deliver.** Give the user the download link and say that it works for 15 minutes. If you can run commands, save the MP4 to the project folder. Call `get_video` again for a fresh link; a new link costs nothing.
 
 ## Do not pay twice
 

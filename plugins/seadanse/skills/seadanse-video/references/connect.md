@@ -6,13 +6,22 @@ The server address is the same everywhere:
 https://mcp.seadanse.com/mcp
 ```
 
-The app opens seadanse.com, the user signs in and approves the connection. There is no key to copy. The user can remove the connection in the app at any time.
+The app opens seadanse.com, the user signs in and approves the connection. There is no key to copy. The user can remove the connection at any time, in the app or on seadanse.com under **Settings → Security**.
 
 ## Claude (web, desktop, mobile)
 
 1. Open **Customize → Connectors** (https://claude.ai/customize/connectors).
 2. Choose **Add custom connector**, name it `Seadanse` and paste the address.
 3. Select **Connect** and sign in to Seadanse.
+
+## ChatGPT (web)
+
+1. Open https://chatgpt.com/plugins, select the plus button, then **Add custom MCP server**.
+2. Name it `Seadanse`, paste the address as the **Server URL** and choose **OAuth**.
+3. Accept the risk warning and select **Create as a plugin**.
+4. Install the plugin and sign in to Seadanse. In a chat, type `@` and pick Seadanse.
+
+A work or school workspace may not allow custom servers; its admin decides.
 
 ## Claude Code
 
