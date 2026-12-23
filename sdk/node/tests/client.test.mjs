@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
@@ -61,11 +61,21 @@ async function rejected(action, code) {
   assert.fail(`expected ${code}`);
 }
 
-test('VERSION matches package.json', async () => {
-  const manifest = JSON.parse(
-    await readFile(new URL('../package.json', import.meta.url), 'utf8')
-  );
-  assert.equal(VERSION, manifest.version);
+test('VERSION matches package.json and jsr.json', async () => {
+  for (const name of ['package.json', 'jsr.json']) {
+    const manifest = JSON.parse(
+      await readFile(new URL(`../${name}`, import.meta.url), 'utf8')
+    );
+    assert.equal(VERSION, manifest.version, name);
+  }
+});
+
+test('the built files import each other as .js', async () => {
+  const dist = new URL('../dist/', import.meta.url);
+  for (const name of await readdir(dist)) {
+    const text = await readFile(new URL(name, dist), 'utf8');
+    assert.doesNotMatch(text, /from ['"]\.[^'"]*\.ts['"]/, name);
+  }
 });
 
 test('account, models, credits and quote', async () => {

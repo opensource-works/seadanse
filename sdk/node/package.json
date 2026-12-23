@@ -1,6 +1,6 @@
 {
   "name": "seadanse",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Official JavaScript and TypeScript client for the Seadanse API: create AI videos from text or an image.",
   "keywords": [
     "seadanse",
@@ -39,7 +39,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/fix-declarations.mjs",
     "test": "node --test tests/client.test.mjs",
     "smoke": "node tests/smoke.mjs",
     "pack:dry-run": "npm pack --dry-run",

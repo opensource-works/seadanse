@@ -12,7 +12,7 @@ import urllib.request
 import uuid
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Optional, TypeVar, Union
-from urllib.parse import urlsplit
+from urllib.parse import SplitResult, urlsplit
 
 from ._errors import SeadanseError, invalid_argument, is_retryable
 from ._types import (
@@ -90,7 +90,7 @@ class Seadanse:
                 "The API key contains spaces or line breaks. Pass the key alone, "
                 'without "Bearer".'
             )
-        parts = urlsplit(base_url)
+        parts = _split_url(base_url)
         # Plain http is only for a mock server on this machine.
         self._allow_http = parts.scheme == "http" and parts.hostname in (
             "localhost",
@@ -597,7 +597,7 @@ class Seadanse:
 
     def _external_url(self, value: Any) -> str:
         """Checks an upload or media address handed out by the API."""
-        parts = urlsplit(value) if isinstance(value, str) else None
+        parts = _split_url(value) if isinstance(value, str) else None
         if (
             parts is None
             or not parts.hostname
@@ -611,6 +611,14 @@ class Seadanse:
                 "The API returned an invalid address.", code="INVALID_RESPONSE"
             )
         return str(value)
+
+
+def _split_url(value: str) -> SplitResult:
+    """Splits an address. One that cannot be read has no hostname."""
+    try:
+        return urlsplit(value)
+    except ValueError:
+        return urlsplit("")
 
 
 def _positive(name: str, value: float) -> float:

@@ -392,9 +392,9 @@ class ClientTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"SEADANSE_API_KEY": API_KEY}):
             self.assertNotIn(API_KEY, repr(Seadanse()))
         self.rejected("INVALID_ARGUMENT", Seadanse, f"Bearer {API_KEY}")
-        self.rejected(
-            "INVALID_ARGUMENT", Seadanse, API_KEY, base_url="http://example.com/api/v1"
-        )
+        for base_url in ("http://example.com/api/v1", "https://[abc", "https://"):
+            with self.subTest(base_url=base_url):
+                self.rejected("INVALID_ARGUMENT", Seadanse, API_KEY, base_url=base_url)
 
 
 if __name__ == "__main__":

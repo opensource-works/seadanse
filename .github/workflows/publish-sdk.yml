@@ -38,12 +38,19 @@ jobs:
           package=$(jq -r .version sdk/node/package.json)
           lock=$(jq -r '.packages[""].version' sdk/node/package-lock.json)
           source=$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" sdk/node/src/version.ts)
+          jsr=$(jq -r .version sdk/node/jsr.json)
           python=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' sdk/python/src/seadanse/_version.py)
-          echo "package=$package lock=$lock source=$source python=$python tag=$TAG"
+          go=$(sed -n 's/^const Version = "\(.*\)"$/\1/p' sdk/go/version.go)
+          # The Java tests compare the version in the code and the README with this one.
+          java=$(sed -n 's/^  <version>\(.*\)<\/version>$/\1/p' sdk/java/pom.xml)
+          echo "package=$package lock=$lock source=$source jsr=$jsr python=$python go=$go java=$java tag=$TAG"
           test -n "$package"
           test "$package" = "$lock"
           test "$package" = "$source"
+          test "$package" = "$jsr"
           test "$package" = "$python"
+          test "$package" = "$go"
+          test "$package" = "$java"
           if [ -n "$TAG" ]; then test "$TAG" = "sdk-v$package"; fi
 
       - name: Node tests
@@ -53,6 +60,13 @@ jobs:
           npm run build
           npm test
           npm pack --dry-run
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: JSR package check
+        working-directory: sdk/node
+        run: deno publish --dry-run --allow-dirty
 
       - name: Python tests
         working-directory: sdk/python
@@ -68,9 +82,53 @@ jobs:
           path: sdk/python/dist/
           if-no-files-found: error
 
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        go: ['1.21.x', stable]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - name: Go tests
+        working-directory: sdk/go
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test -race -count=1 ./...
+
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The last version is the one Maven runs on.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            25
+      - name: Java tests
+        working-directory: sdk/java
+        run: mvn -B -ntp verify
+      - name: The same tests on Java 8
+        working-directory: sdk/java
+        run: mvn -B -ntp surefire:test -Djvm="$JAVA_HOME_8_X64/bin/java"
+
   npm:
     if: github.ref_type == 'tag'
-    needs: test
+    needs: [test, go, java]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -91,9 +149,34 @@ jobs:
           npm ci
           npm publish --access public
 
+  jsr:
+    if: github.ref_type == 'tag'
+    needs: [test, go, java]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: Publish to JSR
+        working-directory: sdk/node
+        run: |
+          npm ci
+          deno publish
+
   pypi:
     if: github.ref_type == 'tag'
-    needs: test
+    needs: [test, go, java]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

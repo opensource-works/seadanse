@@ -62,11 +62,12 @@ npx skills add opensource-works/seadanse
 ## 写进自己的代码
 
 ```sh
-npm install seadanse   # JavaScript 和 TypeScript
-pip install seadanse   # Python
+npm install seadanse                                    # JavaScript 和 TypeScript
+pip install seadanse                                    # Python
+go get github.com/opensource-works/seadanse/sdk/go      # Go
 ```
 
-两个包都能完成整个过程：上传起始图片、提交视频、等待完成、下载 MP4。源码和示例在 [`sdk/node`](./sdk/node) 和 [`sdk/python`](./sdk/python)。HTTP 接口见 [API 指南](https://seadanse.com/developers/api-guide.md)和 [OpenAPI 文件](https://seadanse.com/developers/openapi.json)。
+每个包都能完成整个过程：上传起始图片、提交视频、等待完成、下载 MP4。源码和示例在 [`sdk/node`](./sdk/node)、[`sdk/python`](./sdk/python) 和 [`sdk/go`](./sdk/go)。HTTP 接口见 [API 指南](https://seadanse.com/developers/api-guide.md)和 [OpenAPI 文件](https://seadanse.com/developers/openapi.json)。
 
 ## 在浏览器里用
 

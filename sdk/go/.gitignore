@@ -1,0 +1,5 @@
+*.test
+*.out
+*.prof
+go.work
+go.work.sum

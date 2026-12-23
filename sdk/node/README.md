@@ -11,7 +11,7 @@ The API runs the Seedance 2.5 and Seedance 2.0 Mini video models. Seedance is ma
 
 ## Requirements
 
-- Node.js 20 or later. The package has no runtime dependencies.
+- Node.js 20 or later, Deno 2.4 or later, or Bun. The package has no runtime dependencies.
 - A Seadanse account that has made a purchase. The API requires one for generating and downloading, and each video uses credits. See [pricing](https://seadanse.com/pricing).
 - An API key from [Settings → Security](https://seadanse.com/settings/security), under Developer API.
 
@@ -19,10 +19,31 @@ Use the client on a server or in a script. An API key spends your credits, so ke
 
 ## Install
 
+The package is called `seadanse` on [npm](https://www.npmjs.com/package/seadanse) and `@seadanse/seadanse` on [JSR](https://jsr.io/@seadanse/seadanse). Both are built from the same source. Use the line for your package manager:
+
 ```sh
 npm install seadanse
+pnpm add seadanse                 # pnpm
+yarn add seadanse                 # Yarn
+bun add seadanse                  # Bun
+deno add jsr:@seadanse/seadanse   # Deno
+```
+
+Then set your API key:
+
+```sh
 export SEADANSE_API_KEY="sd_live_..."
 ```
+
+The examples below import from `'seadanse'`. If you installed from JSR, import from `'@seadanse/seadanse'` instead.
+
+Deno asks for each permission the client needs. To allow them up front:
+
+```sh
+deno run --allow-net --allow-env=SEADANSE_API_KEY --allow-read --allow-write --allow-sys=uid,gid video.ts
+```
+
+`--allow-read` is for an `image` given as a path. `outputPath` needs `--allow-read`, `--allow-write` and `--allow-sys=uid,gid`, because the client checks that the folder is writable before it submits. Without file paths, `--allow-net` and `--allow-env=SEADANSE_API_KEY` are enough.
 
 The package is an ES module. In a CommonJS file, load it with `const { Seadanse } = await import('seadanse')` inside an async function.
 
