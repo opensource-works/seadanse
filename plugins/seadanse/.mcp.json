@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seadanse": {
+      "type": "http",
+      "url": "https://mcp.seadanse.com/mcp"
+    }
+  }
+}
