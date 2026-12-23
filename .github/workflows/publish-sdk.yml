@@ -1,0 +1,107 @@
+name: Publish SDK
+
+# The file name is registered on npm and PyPI as the trusted publisher of the
+# `seadanse` packages. Renaming it breaks publishing.
+on:
+  push:
+    tags: ['sdk-v*']
+  pull_request:
+    paths: ['sdk/**', '.github/workflows/publish-sdk.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-sdk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Every version number agrees, and with the tag
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          package=$(jq -r .version sdk/node/package.json)
+          lock=$(jq -r '.packages[""].version' sdk/node/package-lock.json)
+          source=$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" sdk/node/src/version.ts)
+          python=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' sdk/python/src/seadanse/_version.py)
+          echo "package=$package lock=$lock source=$source python=$python tag=$TAG"
+          test -n "$package"
+          test "$package" = "$lock"
+          test "$package" = "$source"
+          test "$package" = "$python"
+          if [ -n "$TAG" ]; then test "$TAG" = "sdk-v$package"; fi
+
+      - name: Node tests
+        working-directory: sdk/node
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm pack --dry-run
+
+      - name: Python tests
+        working-directory: sdk/python
+        run: |
+          python -m pip install --quiet build==1.6.1 twine==7.0.0
+          PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'
+          python -m build
+          python -m twine check --strict dist/*
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dist
+          path: sdk/python/dist/
+          if-no-files-found: error
+
+  npm:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Publish to npm
+        working-directory: sdk/node
+        run: |
+          npm ci
+          npm publish --access public
+
+  pypi:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

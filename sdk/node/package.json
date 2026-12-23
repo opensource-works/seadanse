@@ -1,0 +1,60 @@
+{
+  "name": "seadanse",
+  "version": "0.1.1",
+  "description": "Official JavaScript and TypeScript client for the Seadanse API: create AI videos from text or an image.",
+  "keywords": [
+    "seadanse",
+    "ai-video",
+    "video-generation",
+    "text-to-video",
+    "image-to-video",
+    "seedance-2.5",
+    "api-client",
+    "sdk"
+  ],
+  "homepage": "https://seadanse.com",
+  "bugs": {
+    "email": "support@seadanse.com",
+    "url": "https://github.com/opensource-works/seadanse/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Seadanse",
+    "email": "support@seadanse.com",
+    "url": "https://seadanse.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test tests/client.test.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "pack:dry-run": "npm pack --dry-run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opensource-works/seadanse.git",
+    "directory": "sdk/node"
+  }
+}
