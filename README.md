@@ -62,11 +62,12 @@ More: [plugin, skill and tool list](./plugins/seadanse).
 ## Use it from your code
 
 ```sh
-npm install seadanse   # JavaScript and TypeScript
-pip install seadanse   # Python
+npm install seadanse                                    # JavaScript and TypeScript
+pip install seadanse                                    # Python
+go get github.com/opensource-works/seadanse/sdk/go      # Go
 ```
 
-Both clients upload a starting image, submit the video, wait for it and download the MP4. Source and examples: [`sdk/node`](./sdk/node), [`sdk/python`](./sdk/python). The HTTP API is described in the [API guide](https://seadanse.com/developers/api-guide.md) and as [OpenAPI](https://seadanse.com/developers/openapi.json).
+Every client uploads a starting image, submits the video, waits for it and downloads the MP4. Source and examples: [`sdk/node`](./sdk/node), [`sdk/python`](./sdk/python), [`sdk/go`](./sdk/go). The HTTP API is described in the [API guide](https://seadanse.com/developers/api-guide.md) and as [OpenAPI](https://seadanse.com/developers/openapi.json).
 
 ## Use it in the browser
 

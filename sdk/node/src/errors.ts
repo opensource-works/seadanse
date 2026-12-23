@@ -1,3 +1,4 @@
+/** Fields of a `SeadanseError`, as its constructor takes them. */
 export interface SeadanseErrorDetails {
   status?: number | null;
   code: string;
@@ -11,7 +12,32 @@ export interface SeadanseErrorDetails {
   cause?: unknown;
 }
 
-/** The only error type this package throws on purpose. */
+/**
+ * The only error type this package throws on purpose.
+ *
+ * @example Continue waiting for a run after a timeout
+ * ```ts
+ * import { Seadanse, SeadanseError } from '@seadanse/seadanse';
+ *
+ * const seadanse = new Seadanse();
+ * try {
+ *   await seadanse.generateVideo({
+ *     model: 'seedance-2.0-mini',
+ *     prompt: 'The woman turns to the camera and smiles, slow push-in',
+ *   });
+ * } catch (error) {
+ *   if (
+ *     error instanceof SeadanseError &&
+ *     error.code === 'WAIT_TIMEOUT' &&
+ *     error.runId
+ *   ) {
+ *     await seadanse.waitForGeneration(error.runId);
+ *   } else {
+ *     throw error;
+ *   }
+ * }
+ * ```
+ */
 export class SeadanseError extends Error {
   /** HTTP status, or `null` when no HTTP response caused the error. */
   readonly status: number | null;
@@ -19,6 +45,7 @@ export class SeadanseError extends Error {
   readonly code: string;
   /** Value of the `X-Request-Id` response header. Quote it to support. */
   readonly traceId?: string;
+  /** Value of the `Retry-After` response header, in seconds. */
   readonly retryAfterSeconds?: number;
   /** True when the API repeated the stored answer to an earlier `requestId`. */
   readonly replayed: boolean;
@@ -34,6 +61,7 @@ export class SeadanseError extends Error {
    */
   submissionUncertain: boolean;
 
+  /** Used by the client. You only need it to fake a failure in a test. */
   constructor(message: string, details: SeadanseErrorDetails) {
     super(
       message,

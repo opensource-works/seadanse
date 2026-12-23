@@ -1,2 +1,2 @@
-/** Kept equal to `version` in package.json by a test. */
-export const VERSION = '0.1.1';
+/** Version of this package. A test keeps it equal to every manifest. */
+export const VERSION = '0.1.2';

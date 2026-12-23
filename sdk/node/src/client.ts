@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { constants, access, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { SeadanseError, invalidArgument, isRetryable } from './errors.js';
+import { SeadanseError, invalidArgument, isRetryable } from './errors.ts';
 import type {
   Account,
   CreateGenerationOptions,
@@ -22,8 +22,8 @@ import type {
   UploadTicket,
   UploadedImage,
   WaitOptions,
-} from './types.js';
-import { VERSION } from './version.js';
+} from './types.ts';
+import { VERSION } from './version.ts';
 
 const DEFAULT_BASE_URL = 'https://seadanse.com/api/v1';
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -41,6 +41,30 @@ interface Exchange {
   body: Uint8Array;
 }
 
+/**
+ * Client for the Seadanse API. Use it on a server or in a script: an API key
+ * spends your credits, so keep it out of browser code.
+ *
+ * @example Submit now, collect the video later
+ * ```ts
+ * import { Seadanse } from '@seadanse/seadanse';
+ *
+ * const seadanse = new Seadanse(); // reads SEADANSE_API_KEY
+ * const { runId } = await seadanse.createGeneration(
+ *   {
+ *     model: 'seedance-2.0-mini',
+ *     prompt: 'The woman turns to the camera and smiles',
+ *     durationSeconds: 4,
+ *     resolution: '480p',
+ *     maxCredits: 100,
+ *   },
+ *   { requestId: 'order-1042-video-1' }
+ * );
+ *
+ * const { files } = await seadanse.waitForGeneration(runId);
+ * const mp4 = await seadanse.downloadFile(runId, files[0].id);
+ * ```
+ */
 export class Seadanse {
   // Private fields stay out of console.log() and JSON.stringify().
   readonly #apiKey: string;
@@ -52,6 +76,10 @@ export class Seadanse {
   readonly #retryDelayMs: number;
   readonly #fetch: typeof globalThis.fetch;
 
+  /**
+   * Checks the options and sends nothing. Throws `INVALID_ARGUMENT` if there is
+   * no API key.
+   */
   constructor(options: SeadanseOptions = {}) {
     const apiKey = options.apiKey ?? process.env.SEADANSE_API_KEY;
     if (!apiKey)
