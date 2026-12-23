@@ -1,0 +1,16 @@
+{
+  "name": "seadanse",
+  "displayName": "Seadanse",
+  "version": "0.1.0",
+  "description": "Create AI videos from text or an image with your Seadanse account: price a video, submit it, follow it and download the MP4.",
+  "author": {
+    "name": "Seadanse",
+    "email": "support@seadanse.com",
+    "url": "https://seadanse.com"
+  },
+  "homepage": "https://seadanse.com",
+  "repository": "https://github.com/opensource-works/seadanse",
+  "privacyPolicyUrl": "https://seadanse.com/privacy",
+  "license": "MIT",
+  "keywords": ["seadanse", "ai-video", "video-generation", "text-to-video", "image-to-video", "seedance-2.5", "mcp"]
+}

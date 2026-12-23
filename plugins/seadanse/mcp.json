@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "seadanse": {
+      "type": "streamable-http",
+      "url": "https://mcp.seadanse.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://seadanse.com/oauth2/authorize",
+            "tokenUrl": "https://seadanse.com/oauth2/token",
+            "registrationUrl": "https://seadanse.com/oauth2/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

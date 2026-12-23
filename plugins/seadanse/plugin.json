@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seadanse",
+  "version": "0.1.0",
+  "description": "Create AI videos from text or an image with your Seadanse account.",
+  "author": {
+    "name": "Seadanse",
+    "email": "support@seadanse.com",
+    "url": "https://seadanse.com"
+  },
+  "homepage": "https://seadanse.com",
+  "repository": "https://github.com/opensource-works/seadanse",
+  "license": "MIT",
+  "keywords": ["seadanse", "ai-video", "video-generation", "text-to-video", "image-to-video", "seedance-2.5", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Seadanse",
+        "shortDescription": "Create AI videos from text or an image",
+        "longDescription": "Describe a scene or start from a picture, agree on the settings, and get the finished MP4. Seadanse runs the Seedance 2.5 and Seedance 2.0 Mini video models with your own Seadanse account. You can also search Seadanse trend effects by name.",
+        "developerName": "Seadanse",
+        "category": "Design",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://seadanse.com",
+        "privacyPolicyURL": "https://seadanse.com/privacy",
+        "termsOfServiceURL": "https://seadanse.com/terms",
+        "defaultPrompt": [
+          "Turn this photo into a 5-second vertical video with Seadanse",
+          "Estimate an 8-second 720p Seadanse video of a rainy street at night",
+          "Find a Seadanse trend effect for two people"
+        ],
+        "brandColor": "#C5F04A",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

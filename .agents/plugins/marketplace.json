@@ -1,0 +1,20 @@
+{
+  "name": "seadanse",
+  "interface": {
+    "displayName": "Seadanse"
+  },
+  "plugins": [
+    {
+      "name": "seadanse",
+      "source": {
+        "source": "local",
+        "path": "./plugins/seadanse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
