@@ -6,7 +6,7 @@ Seadanse is an independent service. It runs the Seedance 2.5 and Seedance 2.0 Mi
 
 ## Connect
 
-The MCP server address is `https://mcp.seadanse.com/mcp`. You sign in on seadanse.com in your browser, with no key to copy.
+The MCP server address is `https://mcp.seadanse.com/mcp`. You sign in on seadanse.com in your browser, with no key to copy. The steps for each app are on [seadanse.com/mcp](https://seadanse.com/mcp).
 
 | App | How |
 | --- | --- |

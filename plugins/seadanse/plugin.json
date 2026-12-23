@@ -8,7 +8,7 @@
     "email": "support@seadanse.com",
     "url": "https://seadanse.com"
   },
-  "homepage": "https://seadanse.com",
+  "homepage": "https://seadanse.com/mcp",
   "repository": "https://github.com/opensource-works/seadanse",
   "license": "MIT",
   "keywords": ["seadanse", "ai-video", "video-generation", "text-to-video", "image-to-video", "seedance-2.5", "mcp"],

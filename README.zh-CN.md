@@ -47,6 +47,8 @@ https://mcp.seadanse.com/mcp
 | Codex | 先运行 `codex mcp add seadanse --url https://mcp.seadanse.com/mcp`，再运行 `codex mcp login seadanse` |
 | Cursor、ChatGPT 和其他应用 | [连接步骤（英文）](./plugins/seadanse/skills/seadanse-video/references/connect.md) |
 
+每个应用的详细连接步骤见 [seadanse.com/mcp](https://seadanse.com/mcp?utm_source=github&utm_medium=readme)（英文）。
+
 连接时在 seadanse.com 登录并点同意。生成视频用的是你自己账号里的积分，随时可以在 **Settings → Security** 里断开某个应用。
 
 想让助手学会整套流程，再装上这个 skill：
