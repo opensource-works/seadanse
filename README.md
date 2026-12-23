@@ -47,6 +47,8 @@ https://mcp.seadanse.com/mcp
 | Codex | `codex mcp add seadanse --url https://mcp.seadanse.com/mcp`, then `codex mcp login seadanse` |
 | Cursor, ChatGPT and others | [Setup steps](./plugins/seadanse/skills/seadanse-video/references/connect.md) |
 
+Step-by-step setup for each app is on [seadanse.com/mcp](https://seadanse.com/mcp?utm_source=github&utm_medium=readme).
+
 You sign in on seadanse.com and approve the connection. Videos use the credits in your own account, and you can remove an app at any time under **Settings → Security**.
 
 To also teach your agent the whole workflow, add the skill:

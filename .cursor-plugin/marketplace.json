@@ -1,0 +1,18 @@
+{
+  "name": "seadanse",
+  "owner": {
+    "name": "Seadanse",
+    "email": "support@seadanse.com"
+  },
+  "metadata": {
+    "description": "Seadanse plugins for creating AI videos from an agent.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "seadanse",
+      "source": "./plugins/seadanse",
+      "description": "Create AI videos from text or an image with your Seadanse account."
+    }
+  ]
+}
