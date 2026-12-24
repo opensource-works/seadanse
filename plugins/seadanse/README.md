@@ -47,9 +47,9 @@ In Claude Code you can install the skill and the server together:
 | `create_image_upload` | Prepares an upload for a local image | No |
 | `import_image_from_url` | Copies a public image into your account | No |
 | `generate_video` | Starts a video, up to the limit you approve | Yes |
-| `get_video` | Status and download link | No |
+| `get_video` | Status, and the watch page or download link | No |
 
-Generating needs a Seadanse account that has made a purchase.
+New Seadanse accounts get 40 free credits, and videos start at 24. Until the account's first purchase, a video carries a watermark and `get_video` returns a page to watch it on. After a purchase it returns a download link.
 
 ## What is sent
 
