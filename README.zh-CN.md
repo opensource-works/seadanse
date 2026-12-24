@@ -63,11 +63,15 @@ npx skills add opensource-works/seadanse
 
 ```sh
 npm install seadanse                                    # JavaScript 和 TypeScript
+deno add jsr:@seadanse/seadanse                         # Deno，从 JSR 安装
 pip install seadanse                                    # Python
 go get github.com/opensource-works/seadanse/sdk/go      # Go
+composer require seadanse/seadanse                      # PHP
 ```
 
-每个包都能完成整个过程：上传起始图片、提交视频、等待完成、下载 MP4。源码和示例在 [`sdk/node`](./sdk/node)、[`sdk/python`](./sdk/python) 和 [`sdk/go`](./sdk/go)。HTTP 接口见 [API 指南](https://seadanse.com/developers/api-guide.md)和 [OpenAPI 文件](https://seadanse.com/developers/openapi.json)。
+Java 和 Kotlin 从 Maven Central 引入 [`com.seadanse:seadanse`](https://central.sonatype.com/artifact/com.seadanse/seadanse)，[Maven 和 Gradle 的写法](./sdk/java#install)在它的说明里。
+
+每个包都能完成整个过程：上传起始图片、提交视频、等待完成、下载 MP4。源码和示例在 [`sdk/node`](./sdk/node)、[`sdk/python`](./sdk/python)、[`sdk/go`](./sdk/go)、[`sdk/java`](./sdk/java) 和 [`seadanse-php`](https://github.com/opensource-works/seadanse-php)。HTTP 接口见 [API 指南](https://seadanse.com/developers/api-guide.md)和 [OpenAPI 文件](https://seadanse.com/developers/openapi.json)。
 
 ## 在浏览器里用
 

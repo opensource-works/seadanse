@@ -63,11 +63,15 @@ More: [plugin, skill and tool list](./plugins/seadanse).
 
 ```sh
 npm install seadanse                                    # JavaScript and TypeScript
+deno add jsr:@seadanse/seadanse                         # Deno, from JSR
 pip install seadanse                                    # Python
 go get github.com/opensource-works/seadanse/sdk/go      # Go
+composer require seadanse/seadanse                      # PHP
 ```
 
-Every client uploads a starting image, submits the video, waits for it and downloads the MP4. Source and examples: [`sdk/node`](./sdk/node), [`sdk/python`](./sdk/python), [`sdk/go`](./sdk/go). The HTTP API is described in the [API guide](https://seadanse.com/developers/api-guide.md) and as [OpenAPI](https://seadanse.com/developers/openapi.json).
+For Java and Kotlin, add [`com.seadanse:seadanse`](https://central.sonatype.com/artifact/com.seadanse/seadanse) from Maven Central. The [Maven and Gradle lines](./sdk/java#install) are in its README.
+
+Every client uploads a starting image, submits the video, waits for it and downloads the MP4. Source and examples: [`sdk/node`](./sdk/node), [`sdk/python`](./sdk/python), [`sdk/go`](./sdk/go), [`sdk/java`](./sdk/java) and [`seadanse-php`](https://github.com/opensource-works/seadanse-php). The HTTP API is described in the [API guide](https://seadanse.com/developers/api-guide.md) and as [OpenAPI](https://seadanse.com/developers/openapi.json).
 
 ## Use it in the browser
 
